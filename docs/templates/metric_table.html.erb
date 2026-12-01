@@ -15,11 +15,24 @@
         </tr>
       </thead>
       <tbody>
-        <%- daily_summary.observed_metrics.each do |metric| -%>
+        <%- metrics.each do |metric| -%>
+          <%- if metric == :daily_rain -%>
+          <%- daily_rain = daily_summary.daily_rain -%>
+          <tr>
+            <th scope="row">Daily Rain</th>
+            <td colspan="3"><%= daily_rain.nil? ? "Unavailable" : "#{format('%.3f', daily_rain).sub(/0$/, '')} in" %></td>
+          </tr>
+          <%- next -%>
+          <%- end -%>
           <%- minimum = daily_summary.min_observation(metric: metric) -%>
           <%- maximum = daily_summary.max_observation(metric: metric) -%>
+          <%- name = metric.name -%>
+          <%- if [:rain_hourly_in, :rain_hourly_mm].include?(metric.id) -%>
+            <%- name = "Daily Rainfall (#{metric.unit})" if current_values -%>
+            <%- name = "Rain Gauge (#{metric.unit})" if !current_values && daily_summary.date >= DailySummary::DAILY_RAIN_START_DATE -%>
+          <%- end -%>
           <tr>
-            <th scope="row"><%= current_values && [:rain_hourly_in, :rain_hourly_mm].include?(metric.id) ? "Daily Rainfall (#{metric.unit})" : metric.name %></th>
+            <th scope="row"><%= name %></th>
             <%- if current_values -%>
             <td><%= current_values[metric.id]&.round(2) || "—" %></td>
             <%- end -%>

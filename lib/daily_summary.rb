@@ -1,4 +1,7 @@
 class DailySummary
+  # Earlier imports predate the collector that stores dailyrainin in rain_hourly_in.
+  DAILY_RAIN_START_DATE = Date.new(2025, 5, 11)
+
   attr_reader :date, :observations
 
   def self.url_path_for(date:)
@@ -23,6 +26,29 @@ class DailySummary
 
   def observed_metrics
     @observed_metrics ||= @observations.collect { _1.metric_observations.map(&:metric) }.flatten.uniq
+  end
+
+  def daily_rain
+    return if date < DAILY_RAIN_START_DATE
+
+    path = ObservationsLoader.path_for_date(date)
+    return unless File.file?(path)
+
+    # Read the raw column so blank readings don't become zero.
+    File.open(path) do |file|
+      column = file.gets&.chomp&.split("\t")&.index("rain_hourly_in")
+      return unless column
+
+      latest = file.filter_map do |line|
+        fields = line.chomp.split("\t", -1)
+        timestamp = fields.first
+        next unless timestamp&.start_with?("#{date} ")
+
+        value = Float(fields[column], exception: false)
+        [timestamp, value] if value&.finite? && value >= 0
+      end.max_by(&:first)
+      latest&.last
+    end
   end
 
   # Determine if the DailySummary includes a specific metric

@@ -21,9 +21,18 @@ end
 
 def render_metric_table(daily_summary:, current_values: nil)
   template = File.read(File.join(SITE_DIR, "templates", "metric_table.html.erb"))
+  metrics = daily_summary.observed_metrics
+  if current_values.nil?
+    priority = %i[temp_f dewpoint_f humidity_pct]
+    temperature, dewpoint, humidity = priority.map { |id| metrics.find { |metric| metric.id == id } }
+    metrics = [temperature, :daily_rain, dewpoint, humidity].compact +
+      metrics.reject { |metric| priority.include?(metric.id) }
+  end
+
   ERB.new(template, trim_mode: "-").result_with_hash(
     daily_summary: daily_summary,
-    current_values: current_values
+    current_values: current_values,
+    metrics: metrics
   )
 end
 
