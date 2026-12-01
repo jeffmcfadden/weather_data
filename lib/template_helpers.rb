@@ -73,6 +73,11 @@ def render_current_conditions
                              observations_path: observations_path,
                              line_color: "purple")
 
+  render_simple_metric_graph(metric: Metric.find(:dewpoint_f),
+                             output_name: "dewpoint_today.png",
+                             observations_path: observations_path,
+                             label: "Dewpoint (°F)")
+
   # And the solar radiation
   render_simple_metric_graph(metric: Metric.find(:solar_radiation_wm2),
                              output_name: "solar_radiation_today.png",
