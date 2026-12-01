@@ -3,3 +3,4 @@
 tmp
 .env
 ruby_llm.log
+DEPLOY.md
