@@ -13,13 +13,12 @@ class DailySummary
     self.class.url_path_for(date: date)
   end
 
-  def initialize(date:)
+  def initialize(date:, observations: nil)
     date = Date.parse(date) if date.is_a?(String)
 
     @date = date
-    @observations = []
-
-    load_observations
+    @observations = observations || []
+    load_observations if observations.nil?
   end
 
   def observed_metrics

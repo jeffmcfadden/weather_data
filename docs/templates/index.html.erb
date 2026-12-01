@@ -1,98 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title>Green Shed Weather</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="/styles/main.css?v=007">
+  <link rel="stylesheet" href="/styles/main.css?v=008">
 </head>
 <body class="homepage">
 
-<nav class="top-nav">
-  <ul>
-    <li><a href="<%= yesterdays_summary_url %>"><%= yesterdays_formatted_date %></a></li>
-  </ul>
-</nav>
+<header class="conditions-header">
+  <div>
+    <h1>Current Conditions</h1>
+    <p><small>As of <%= current_datetime %></small></p>
+  </div>
+  <nav class="top-nav" aria-label="Weather archive">
+    <a href="<%= yesterdays_summary_url %>">Yesterday · <%= yesterdays_formatted_date %></a>
+  </nav>
+</header>
 
-<h1>Current Conditions</h1>
-
-<p>
-  <small>As of <%= current_datetime %></small>
-</p>
-
-<dl>
-  <dt>Temperature</dt>
-  <dd><%= temp_f %></dd>
+<dl class="conditions">
+  <div class="current-temperature">
+    <dt>Temperature</dt>
+    <dd><%= temp_f %> °F</dd>
+  </div>
+  <div>
+    <dt>Today's High / Low</dt>
+    <dd><%= daily_high %> °F / <%= daily_low %> °F</dd>
+  </div>
+  <div>
+    <dt>Humidity</dt>
+    <dd><%= humidity_pct %>%</dd>
+  </div>
+  <div>
+    <dt>Dewpoint</dt>
+    <dd><%= dewpoint_f %> °F</dd>
+  </div>
+  <div>
+    <dt>Daily Rain</dt>
+    <dd><%= daily_rain.nil? ? "Unavailable" : "#{format('%.2f', daily_rain)} in" %></dd>
+  </div>
+  <div>
+    <dt>Solar Radiation</dt>
+    <dd><%= solar_radiation_wm2 %> W/m²</dd>
+  </div>
 </dl>
 
-<dl>
-  <dt>Humidity</dt>
-  <dd><%= humidity_pct %></dd>
-</dl>
+<section aria-labelledby="charts-heading">
+  <h2 id="charts-heading">Today's Charts</h2>
+  <div class="chart-grid">
+    <img src="images/temperature_today.png?v=<%= ts %>" alt="Temperature Today (°F)" width="800" height="400">
+    <img src="images/dewpoint_today.png?v=<%= ts %>" alt="Dewpoint Today (°F)" width="800" height="400">
+    <img src="images/solar_radiation_today.png?v=<%= ts %>" alt="Solar Radiation Today (W/m²)" width="800" height="400">
+    <%- unless daily_rain.nil? -%>
+    <img src="images/rainfall_today.png?v=<%= ts %>" alt="Daily Rainfall Today (in)" width="800" height="400">
+    <%- end -%>
+  </div>
+</section>
 
-<dl>
-  <dt>Dewpoint</dt>
-  <dd><%= dewpoint_f %></dd>
-</dl>
+<section aria-labelledby="details-heading">
+  <h2 id="details-heading">Today's Detailed Readings</h2>
+  <div class="table-scroll" role="region" aria-labelledby="details-heading" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          <th scope="col">Latest</th>
+          <th scope="col">Min (Time)</th>
+          <th scope="col">Max (Time)</th>
+          <th scope="col">Average</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%- daily_summary.observed_metrics.each do |metric| -%>
+          <%- minimum = daily_summary.min_observation(metric: metric) -%>
+          <%- maximum = daily_summary.max_observation(metric: metric) -%>
+          <tr>
+            <th scope="row"><%= [:rain_hourly_in, :rain_hourly_mm].include?(metric.id) ? "Daily Rainfall (#{metric.unit})" : metric.name %></th>
+            <td><%= current_values[metric.id]&.round(2) || "—" %></td>
+            <td><%= minimum.value.round(2) %> (<%= minimum.observed_at.strftime("%-l:%M%P") %>)</td>
+            <td><%= maximum.value.round(2) %> (<%= maximum.observed_at.strftime("%-l:%M%P") %>)</td>
+            <td><%= daily_summary.average_value(metric: metric)&.round(2) %></td>
+          </tr>
+        <%- end -%>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-<dl>
-  <dt>Solar Radiation</dt>
-  <dd><%= solar_radiation_wm2 %></dd>
-</dl>
-
-<dl>
-  <dt>Daily Rain</dt>
-  <dd><%= daily_rain.nil? ? "Unavailable" : "#{format('%.2f', daily_rain)} in" %></dd>
-</dl>
-
-<dl>
-  <dt>Daily High Temperature</dt>
-  <dd><%= daily_high %></dd>
-</dl>
-
-<dl>
-  <dt>Daily Low Temperature</dt>
-  <dd><%= daily_low %></dd>
-</dl>
-
-<p>
-  <img class="full-width-graph" src="images/temperature_today.png?v=<%= ts %>" alt="Temperature Today" />
-</p>
-
-<p>
-  <img class="full-width-graph" src="images/dewpoint_today.png?v=<%= ts %>" alt="Dewpoint Today (°F)" />
-</p>
-
-<p>
-  <img class="full-width-graph" src="images/solar_radiation_today.png?v=<%= ts %>" alt="Solar Radiation Today" />
-</p>
-
-<% unless daily_rain.nil? %>
-<p>
-  <img class="full-width-graph" src="images/rainfall_today.png?v=<%= ts %>" alt="Daily Rainfall Today (in)" />
-</p>
-<% end %>
-
-<hr />
-
-<h2>Other Years on this Day</h2>
-<table>
-  <tr>
-    <th>Date</th>
-    <th>Max Temperature (°F)</th>
-  </tr>
-  <% temp_f = Metric.find(:temp_f) %>
-  <% other_years_summaries.each do |year, summary| %>
+<section>
+  <h2>Other Years on this Day</h2>
+  <table>
     <tr>
-      <td>
-        <%= summary.date %>
-      </td>
-      <td>
-        <%= summary.max_observation(metric: temp_f)&.value&.round(2) %>
-      </td>
+      <th scope="col">Date</th>
+      <th scope="col">Max Temperature (°F)</th>
     </tr>
-  <% end %>
-</table>
+    <%- temperature_metric = Metric.find(:temp_f) -%>
+    <%- other_years_summaries.each do |summary| -%>
+      <tr>
+        <td><%= summary.date %></td>
+        <td><%= summary.max_value(metric: temperature_metric)&.round(2) || "—" %></td>
+      </tr>
+    <%- end -%>
+  </table>
+</section>
 
 </body>
 </html>

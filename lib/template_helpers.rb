@@ -17,23 +17,18 @@ def render_daily_summary(date:)
 end
 
 def render_current_conditions
-  year = Time.now.year
-  month = Time.now.strftime("%m")
-  ymd = Time.now.strftime("%Y-%m-%d")
+  now = Time.now
+  today = now.to_date
+  observations_path = ObservationsLoader.path_for_date(today)
 
-  observations_path = File.join(ROOT_DIR, "observations", "#{year}", "#{month}", "#{ymd}.tsv")
-  observations = []
-
-  File.open(observations_path) do |f|
-    observations = ObservationsLoader.new(metrics: METRICS).load(f).observations
+  observations = File.open(observations_path) do |f|
+    ObservationsLoader.new(metrics: METRICS).load(f).observations
   end
 
-  current_conditions = observations.sort_by(&:observed_at).last
+  daily_summary = DailySummary.new(date: today, observations: observations)
+  current_conditions = observations.max_by(&:observed_at)
 
-  # Calculate daily high and low temperatures
-  daily_temperatures = observations.map { |obs| obs.metric_observations.find { |mo| mo.metric.id == :temp_f }&.value }
-  daily_high = daily_temperatures.compact.max
-  daily_low = daily_temperatures.compact.min
+  temperature = Metric.find(:temp_f)
 
   # Write the current conditions to index.html
   template = File.open(File.join(SITE_DIR, "templates", "index.html.erb")).read
@@ -42,26 +37,32 @@ def render_current_conditions
     [mo.metric.id, mo.value]
   }.to_h
 
-  template_locals[:ts] = Time.now.to_i
+  template_locals[:current_values] = template_locals.dup
+  template_locals[:daily_summary] = daily_summary
+  template_locals[:ts] = now.to_i
   template_locals[:current_datetime] = current_conditions.observed_at.strftime('%Y-%m-%d %H:%M')
-  template_locals[:daily_high] = daily_high
-  template_locals[:daily_low] = daily_low
+  template_locals[:daily_high] = daily_summary.max_value(metric: temperature)
+  template_locals[:daily_low] = daily_summary.min_value(metric: temperature)
   # The collector stores cumulative dailyrainin in the legacy rain_hourly_in column.
   template_locals[:daily_rain] = template_locals[:rain_hourly_in]
 
   # Yesterday, for links.
-  yesterday = Time.now - 86400 # 24 hours ago
+  yesterday = today - 1
   yesterdays_formatted_date = yesterday.strftime("%B %-d, %Y")
   yesterdays_summary_url = "/#{yesterday.strftime('%Y/%m/%Y-%m-%d')}.html"
 
   template_locals[:yesterdays_formatted_date] = yesterdays_formatted_date
   template_locals[:yesterdays_summary_url] = yesterdays_summary_url
 
-  other_years_summaries = (BEGINNING_OF_OBSERVATIONS.year..(Date.today.year)).map do |y|
-    [y, DailySummary.new(date: Date.new(y, Time.now.month, Time.now.day))]
+  other_years_summaries = (BEGINNING_OF_OBSERVATIONS.year...today.year).filter_map do |year|
+    next unless Date.valid_date?(year, today.month, today.day)
+
+    DailySummary.new(date: Date.new(year, today.month, today.day))
   end
 
-  rendered = ERB.new(template).result_with_hash(template_locals.merge({ other_years_summaries: other_years_summaries }))
+  rendered = ERB.new(template, trim_mode: "-").result_with_hash(
+    template_locals.merge(other_years_summaries: other_years_summaries)
+  )
 
   File.open(File.join(SITE_DIR, "index.html"), 'w') do |f|
     f.write(rendered)
