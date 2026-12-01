@@ -5,7 +5,7 @@
   <title>Green Shed Weather</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="/styles/main.css?v=008">
+  <link rel="stylesheet" href="/styles/main.css?v=010">
 </head>
 <body class="homepage">
 
@@ -49,43 +49,26 @@
 <section aria-labelledby="charts-heading">
   <h2 id="charts-heading">Today's Charts</h2>
   <div class="chart-grid">
-    <img src="images/temperature_today.png?v=<%= ts %>" alt="Temperature Today (°F)" width="800" height="400">
-    <img src="images/dewpoint_today.png?v=<%= ts %>" alt="Dewpoint Today (°F)" width="800" height="400">
-    <img src="images/solar_radiation_today.png?v=<%= ts %>" alt="Solar Radiation Today (W/m²)" width="800" height="400">
+    <a href="images/temperature_today.png?v=<%= ts %>">
+      <img src="images/temperature_today.png?v=<%= ts %>" alt="Temperature Today (°F)" width="800" height="400">
+    </a>
+    <a href="images/dewpoint_today.png?v=<%= ts %>">
+      <img src="images/dewpoint_today.png?v=<%= ts %>" alt="Dewpoint Today (°F)" width="800" height="400">
+    </a>
+    <a href="images/solar_radiation_today.png?v=<%= ts %>">
+      <img src="images/solar_radiation_today.png?v=<%= ts %>" alt="Solar Radiation Today (W/m²)" width="800" height="400">
+    </a>
     <%- unless daily_rain.nil? -%>
-    <img src="images/rainfall_today.png?v=<%= ts %>" alt="Daily Rainfall Today (in)" width="800" height="400">
+    <a href="images/rainfall_today.png?v=<%= ts %>">
+      <img src="images/rainfall_today.png?v=<%= ts %>" alt="Daily Rainfall Today (in)" width="800" height="400">
+    </a>
     <%- end -%>
   </div>
 </section>
 
 <section aria-labelledby="details-heading">
   <h2 id="details-heading">Today's Detailed Readings</h2>
-  <div class="table-scroll" role="region" aria-labelledby="details-heading" tabindex="0">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Metric</th>
-          <th scope="col">Latest</th>
-          <th scope="col">Min (Time)</th>
-          <th scope="col">Max (Time)</th>
-          <th scope="col">Average</th>
-        </tr>
-      </thead>
-      <tbody>
-        <%- daily_summary.observed_metrics.each do |metric| -%>
-          <%- minimum = daily_summary.min_observation(metric: metric) -%>
-          <%- maximum = daily_summary.max_observation(metric: metric) -%>
-          <tr>
-            <th scope="row"><%= [:rain_hourly_in, :rain_hourly_mm].include?(metric.id) ? "Daily Rainfall (#{metric.unit})" : metric.name %></th>
-            <td><%= current_values[metric.id]&.round(2) || "—" %></td>
-            <td><%= minimum.value.round(2) %> (<%= minimum.observed_at.strftime("%-l:%M%P") %>)</td>
-            <td><%= maximum.value.round(2) %> (<%= maximum.observed_at.strftime("%-l:%M%P") %>)</td>
-            <td><%= daily_summary.average_value(metric: metric)&.round(2) %></td>
-          </tr>
-        <%- end -%>
-      </tbody>
-    </table>
-  </div>
+<%= metric_table -%>
 </section>
 
 <section>

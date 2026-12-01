@@ -1,115 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Green Shed Weather</title>
+  <meta charset="utf-8">
+  <title>2025-02-13 · Green Shed Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/main.css?v=010">
 </head>
-<body>
+<body class="daily-summary">
 
-<h1>2025-02-13</h1>
+<header class="conditions-header">
+  <h1 id="details-heading">Readings for February 13, 2025</h1>
+  <nav class="top-nav archive-nav" aria-label="Weather archive">
+    <a href="/2025/02/2025-02-12.html">Previous day</a>
+    <a href="/">Current conditions</a>
+    <a href="/2025/02/2025-02-14.html">Next day</a>
+  </nav>
+</header>
 
-<p>
-  <a href="/2025/02/2025-02-12.html">2025-02-12</a>
-  <a href="/2025/02/2025-02-14.html">2025-02-14</a>
-</p>
-
-<table>
-  <tr>
-    <th>Metric</th>
-    <th>Max Value</th>
-    <th>Max Time</th>
-    <th>Min Value</th>
-    <th>Min Time</th>
-    <th>Avg Value</th>
-  </tr>
-
-
-  <tr>
-    <th>
-      Humidity (%)
-    </th>
-    <td>
-      74.11
-    </td>
-    <td>
-      11:19pm
-    </td>
-    <td>
-      27.89
-    </td>
-    <td>
-      12:21pm
-    </td>
-    <td>
-      43.17
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Dew Point (°C)
-    </th>
-    <td>
-      8.08
-    </td>
-    <td>
-      9:02pm
-    </td>
-    <td>
-      -6.12
-    </td>
-    <td>
-      4:35am
-    </td>
-    <td>
-      0.03
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Pressure (hPa)
-    </th>
-    <td>
-      973.7
-    </td>
-    <td>
-      10:29am
-    </td>
-    <td>
-      970.17
-    </td>
-    <td>
-      1:04am
-    </td>
-    <td>
-      971.56
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Temperature (°C)
-    </th>
-    <td>
-      18.85
-    </td>
-    <td>
-      1:36pm
-    </td>
-    <td>
-      7.35
-    </td>
-    <td>
-      7:01am
-    </td>
-    <td>
-      12.89
-    </td>
-  </tr>
-
-</table>
+  <div class="table-scroll" role="region" aria-labelledby="details-heading" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          <th scope="col">Min (Time)</th>
+          <th scope="col">Max (Time)</th>
+          <th scope="col">Average</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <th scope="row">Humidity (%)</th>
+            <td>27.89 (12:21pm)</td>
+            <td>74.11 (11:19pm)</td>
+            <td>43.17</td>
+          </tr>
+          <tr>
+            <th scope="row">Dew Point (°C)</th>
+            <td>-6.12 (4:35am)</td>
+            <td>8.08 (9:02pm)</td>
+            <td>0.03</td>
+          </tr>
+          <tr>
+            <th scope="row">Pressure (hPa)</th>
+            <td>970.17 (1:04am)</td>
+            <td>973.7 (10:29am)</td>
+            <td>971.56</td>
+          </tr>
+          <tr>
+            <th scope="row">Temperature (°C)</th>
+            <td>7.35 (7:01am)</td>
+            <td>18.85 (1:36pm)</td>
+            <td>12.89</td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
 
 </body>
 </html>

@@ -1,52 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Green Shed Weather</title>
+  <meta charset="utf-8">
+  <title><%= daily_summary.date %> · Green Shed Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="/styles/main.css?v=005">
+  <link rel="stylesheet" href="/styles/main.css?v=010">
 </head>
-<body>
+<body class="daily-summary">
 
-<h1><%= daily_summary.date %></h1>
+<header class="conditions-header">
+  <h1 id="details-heading">Readings for <%= daily_summary.date.strftime("%B %-d, %Y") %></h1>
+  <nav class="top-nav archive-nav" aria-label="Weather archive">
+    <a href="<%= daily_summary.url_path_for(date: daily_summary.date - 1) %>">Previous day</a>
+    <a href="/">Current conditions</a>
+    <a href="<%= daily_summary.url_path_for(date: daily_summary.date + 1) %>">Next day</a>
+  </nav>
+</header>
 
-<p>
-  <a href="<%= daily_summary.url_path_for(date: daily_summary.date - 1) %>"><%= daily_summary.date - 1 %></a>
-  <a href="<%= daily_summary.url_path_for(date: daily_summary.date + 1) %>"><%= daily_summary.date + 1 %></a>
-</p>
-
-<table>
-  <tr>
-    <th>Metric</th>
-    <th>Max Value</th>
-    <th>Max Time</th>
-    <th>Min Value</th>
-    <th>Min Time</th>
-    <th>Avg Value</th>
-  </tr>
-
-<% daily_summary.observed_metrics.each do |metric| %>
-  <tr>
-    <th>
-      <%= metric.name %>
-    </th>
-    <td>
-      <%= daily_summary.max_observation(metric: metric).value&.round(2) %>
-    </td>
-    <td>
-      <%= daily_summary.max_observation(metric: metric).observed_at.strftime("%-l:%M%P") %>
-    </td>
-    <td>
-      <%= daily_summary.min_observation(metric: metric).value&.round(2) %>
-    </td>
-    <td>
-      <%= daily_summary.min_observation(metric: metric).observed_at.strftime("%-l:%M%P") %>
-    </td>
-    <td>
-      <%= daily_summary.average_value(metric: metric)&.round(2) %>
-    </td>
-  </tr>
-<% end %>
-</table>
+<%= metric_table -%>
 
 </body>
 </html>

@@ -1,346 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Green Shed Weather</title>
+  <meta charset="utf-8">
+  <title>2025-10-23 · Green Shed Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="/styles/main.css?v=005">
+  <link rel="stylesheet" href="/styles/main.css?v=010">
 </head>
-<body>
+<body class="daily-summary">
 
-<h1>2025-10-23</h1>
+<header class="conditions-header">
+  <h1 id="details-heading">Readings for October 23, 2025</h1>
+  <nav class="top-nav archive-nav" aria-label="Weather archive">
+    <a href="/2025/10/2025-10-22.html">Previous day</a>
+    <a href="/">Current conditions</a>
+    <a href="/2025/10/2025-10-24.html">Next day</a>
+  </nav>
+</header>
 
-<p>
-  <a href="/2025/10/2025-10-22.html">2025-10-22</a>
-  <a href="/2025/10/2025-10-24.html">2025-10-24</a>
-</p>
-
-<table>
-  <tr>
-    <th>Metric</th>
-    <th>Max Value</th>
-    <th>Max Time</th>
-    <th>Min Value</th>
-    <th>Min Time</th>
-    <th>Avg Value</th>
-  </tr>
-
-
-  <tr>
-    <th>
-      Temperature (°C)
-    </th>
-    <td>
-      26.78
-    </td>
-    <td>
-      3:31pm
-    </td>
-    <td>
-      14.72
-    </td>
-    <td>
-      6:52am
-    </td>
-    <td>
-      21.17
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Humidity (%)
-    </th>
-    <td>
-      65.0
-    </td>
-    <td>
-      3:48am
-    </td>
-    <td>
-      29.0
-    </td>
-    <td>
-      2:46pm
-    </td>
-    <td>
-      46.07
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Dew Point (°C)
-    </th>
-    <td>
-      12.92
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      9.14
-    </td>
-    <td>
-      6:36am
-    </td>
-    <td>
-      11.34
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Pressure (hPa)
-    </th>
-    <td>
-      1009.58
-    </td>
-    <td>
-      10:04am
-    </td>
-    <td>
-      1005.49
-    </td>
-    <td>
-      12:25am
-    </td>
-    <td>
-      1007.44
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Wind Speed (m/s)
-    </th>
-    <td>
-      1.6
-    </td>
-    <td>
-      2:13pm
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.12
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Wind Gust (m/s)
-    </th>
-    <td>
-      2.0
-    </td>
-    <td>
-      2:04pm
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.2
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Wind Direction (°)
-    </th>
-    <td>
-      307.0
-    </td>
-    <td>
-      8:41am
-    </td>
-    <td>
-      3.0
-    </td>
-    <td>
-      7:59am
-    </td>
-    <td>
-      192.29
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      UV Index
-    </th>
-    <td>
-      6.0
-    </td>
-    <td>
-      10:50am
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      1.43
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Solar Radiation (W/m²)
-    </th>
-    <td>
-      693.84
-    </td>
-    <td>
-      12:18pm
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      169.25
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Hourly Rain (mm)
-    </th>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.0
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Hourly Rain (in)
-    </th>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.0
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Temperature (°F)
-    </th>
-    <td>
-      80.2
-    </td>
-    <td>
-      3:31pm
-    </td>
-    <td>
-      58.5
-    </td>
-    <td>
-      6:52am
-    </td>
-    <td>
-      70.11
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Dew Point (°F)
-    </th>
-    <td>
-      55.25
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      48.45
-    </td>
-    <td>
-      6:36am
-    </td>
-    <td>
-      52.41
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Wind Speed (mph)
-    </th>
-    <td>
-      3.58
-    </td>
-    <td>
-      2:13pm
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.27
-    </td>
-  </tr>
-
-  <tr>
-    <th>
-      Wind Gust (mph)
-    </th>
-    <td>
-      4.47
-    </td>
-    <td>
-      2:04pm
-    </td>
-    <td>
-      0.0
-    </td>
-    <td>
-      12:00am
-    </td>
-    <td>
-      0.45
-    </td>
-  </tr>
-
-</table>
+  <div class="table-scroll" role="region" aria-labelledby="details-heading" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          <th scope="col">Min (Time)</th>
+          <th scope="col">Max (Time)</th>
+          <th scope="col">Average</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <th scope="row">Temperature (°C)</th>
+            <td>14.72 (6:52am)</td>
+            <td>26.78 (3:31pm)</td>
+            <td>21.17</td>
+          </tr>
+          <tr>
+            <th scope="row">Humidity (%)</th>
+            <td>29.0 (2:46pm)</td>
+            <td>65.0 (3:48am)</td>
+            <td>46.07</td>
+          </tr>
+          <tr>
+            <th scope="row">Dew Point (°C)</th>
+            <td>9.14 (6:36am)</td>
+            <td>12.92 (12:00am)</td>
+            <td>11.34</td>
+          </tr>
+          <tr>
+            <th scope="row">Pressure (hPa)</th>
+            <td>1005.49 (12:25am)</td>
+            <td>1009.58 (10:04am)</td>
+            <td>1007.44</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind Speed (m/s)</th>
+            <td>0.0 (12:00am)</td>
+            <td>1.6 (2:13pm)</td>
+            <td>0.12</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind Gust (m/s)</th>
+            <td>0.0 (12:00am)</td>
+            <td>2.0 (2:04pm)</td>
+            <td>0.2</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind Direction (°)</th>
+            <td>3.0 (7:59am)</td>
+            <td>307.0 (8:41am)</td>
+            <td>192.29</td>
+          </tr>
+          <tr>
+            <th scope="row">UV Index</th>
+            <td>0.0 (12:00am)</td>
+            <td>6.0 (10:50am)</td>
+            <td>1.43</td>
+          </tr>
+          <tr>
+            <th scope="row">Solar Radiation (W/m²)</th>
+            <td>0.0 (12:00am)</td>
+            <td>693.84 (12:18pm)</td>
+            <td>169.25</td>
+          </tr>
+          <tr>
+            <th scope="row">Hourly Rain (mm)</th>
+            <td>0.0 (12:00am)</td>
+            <td>0.0 (12:00am)</td>
+            <td>0.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Hourly Rain (in)</th>
+            <td>0.0 (12:00am)</td>
+            <td>0.0 (12:00am)</td>
+            <td>0.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Temperature (°F)</th>
+            <td>58.5 (6:52am)</td>
+            <td>80.2 (3:31pm)</td>
+            <td>70.11</td>
+          </tr>
+          <tr>
+            <th scope="row">Dew Point (°F)</th>
+            <td>48.45 (6:36am)</td>
+            <td>55.25 (12:00am)</td>
+            <td>52.41</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind Speed (mph)</th>
+            <td>0.0 (12:00am)</td>
+            <td>3.58 (2:13pm)</td>
+            <td>0.27</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind Gust (mph)</th>
+            <td>0.0 (12:00am)</td>
+            <td>4.47 (2:04pm)</td>
+            <td>0.45</td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
 
 </body>
 </html>

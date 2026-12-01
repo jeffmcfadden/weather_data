@@ -1,0 +1,34 @@
+<%- if daily_summary.observed_metrics.empty? -%>
+  <p>No readings are available for this date.</p>
+<%- else -%>
+  <div class="table-scroll" role="region" aria-labelledby="details-heading" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          <%- if current_values -%>
+          <th scope="col">Latest</th>
+          <%- end -%>
+          <th scope="col">Min (Time)</th>
+          <th scope="col">Max (Time)</th>
+          <th scope="col">Average</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%- daily_summary.observed_metrics.each do |metric| -%>
+          <%- minimum = daily_summary.min_observation(metric: metric) -%>
+          <%- maximum = daily_summary.max_observation(metric: metric) -%>
+          <tr>
+            <th scope="row"><%= current_values && [:rain_hourly_in, :rain_hourly_mm].include?(metric.id) ? "Daily Rainfall (#{metric.unit})" : metric.name %></th>
+            <%- if current_values -%>
+            <td><%= current_values[metric.id]&.round(2) || "—" %></td>
+            <%- end -%>
+            <td><%= minimum.value.round(2) %> (<%= minimum.observed_at.strftime("%-l:%M%P") %>)</td>
+            <td><%= maximum.value.round(2) %> (<%= maximum.observed_at.strftime("%-l:%M%P") %>)</td>
+            <td><%= daily_summary.average_value(metric: metric)&.round(2) %></td>
+          </tr>
+        <%- end -%>
+      </tbody>
+    </table>
+  </div>
+<%- end -%>

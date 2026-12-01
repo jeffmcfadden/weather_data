@@ -8,12 +8,23 @@ def render_daily_summary(date:)
   daily_summary_path = File.join(SITE_DIR, dy, dm, "#{dy}-#{dm}-#{dd}.html")
   daily_summary_template = File.open(File.join(SITE_DIR, "templates", "daily_summary.html.erb")).read
 
-  rendered = ERB.new(daily_summary_template).result_with_hash({ daily_summary: daily_summary } )
+  rendered = ERB.new(daily_summary_template, trim_mode: "-").result_with_hash(
+    daily_summary: daily_summary,
+    metric_table: render_metric_table(daily_summary: daily_summary)
+  )
 
   FileUtils.mkdir_p File.join(SITE_DIR, dy, dm)
   File.open(daily_summary_path, 'w') do |f|
     f.write(rendered)
   end
+end
+
+def render_metric_table(daily_summary:, current_values: nil)
+  template = File.read(File.join(SITE_DIR, "templates", "metric_table.html.erb"))
+  ERB.new(template, trim_mode: "-").result_with_hash(
+    daily_summary: daily_summary,
+    current_values: current_values
+  )
 end
 
 def render_current_conditions
@@ -37,8 +48,7 @@ def render_current_conditions
     [mo.metric.id, mo.value]
   }.to_h
 
-  template_locals[:current_values] = template_locals.dup
-  template_locals[:daily_summary] = daily_summary
+  template_locals[:metric_table] = render_metric_table(daily_summary: daily_summary, current_values: template_locals)
   template_locals[:ts] = now.to_i
   template_locals[:current_datetime] = current_conditions.observed_at.strftime('%Y-%m-%d %H:%M')
   template_locals[:daily_high] = daily_summary.max_value(metric: temperature)

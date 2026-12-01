@@ -10,7 +10,8 @@ root, html {
     color: #000;
 }
 
-.homepage {
+.homepage,
+.daily-summary {
     box-sizing: border-box;
     width: 100%;
     max-width: 800px;
@@ -66,10 +67,14 @@ root, html {
     gap: 0.75rem;
 }
 
-.chart-grid img {
+.chart-grid > a {
     flex: 0 0 calc((100% - 0.75rem) / 2);
-    width: calc((100% - 0.75rem) / 2);
     min-width: 0;
+}
+
+.chart-grid img {
+    display: block;
+    width: 100%;
     height: auto;
     aspect-ratio: 2 / 1;
     border-radius: 0.5rem;
@@ -83,14 +88,27 @@ root, html {
     overflow-x: auto;
 }
 
-.homepage table {
+.daily-summary .table-scroll {
+    margin-top: 1.25rem;
+}
+
+.archive-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.homepage table,
+.daily-summary table {
     width: 100%;
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
 }
 
 .homepage th,
-.homepage td {
+.homepage td,
+.daily-summary th,
+.daily-summary td {
     padding: 0.55rem 0.65rem;
     border-bottom: 1px solid rgba(127, 127, 127, 0.35);
     text-align: left;
@@ -98,9 +116,8 @@ root, html {
 }
 
 @media (max-width: 560px) {
-    .chart-grid img {
+    .chart-grid > a {
         flex-basis: 100%;
-        width: 100%;
     }
 }
 
